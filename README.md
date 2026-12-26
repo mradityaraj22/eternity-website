@@ -8,7 +8,7 @@ I'm Aditya Raj, from Patna. I study AI and Computer Science at The University of
 
 ## Status
 
-Building. The site is not live yet.
+Live at [theeternity.vercel.app](https://theeternity.vercel.app), and still being built.
 
 | No. | Project | Status |
 | --- | --- | --- |

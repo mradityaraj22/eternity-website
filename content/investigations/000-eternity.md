@@ -10,6 +10,8 @@ timeline:
     text: Published the first code.
   - date: 2026-12-25
     text: Threw away the first homepage designs.
+  - date: 2026-12-26
+    text: Put the site online.
 ---
 
 ## Why it matters
