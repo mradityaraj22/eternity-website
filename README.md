@@ -2,7 +2,7 @@
 
 **Ideas deserve experiments.**
 
-ETERNITY is where I turn questions into computational investigations and publish what happens, including what fails. This repository is Project 000: the website itself.
+ETERNITY is where I turn questions into computational investigations and publish what happens, including what fails. This repository is the website itself.
 
 I'm Aditya Raj, from Patna. I study AI and Computer Science at The University of Edinburgh. This is an independent student project and is not affiliated with or endorsed by the university.
 
@@ -12,8 +12,7 @@ Live at [theeternity.vercel.app](https://theeternity.vercel.app), and still bein
 
 | No. | Project | Status |
 | --- | --- | --- |
-| 000 | ETERNITY, this website | Building |
-| 001 | Shadows of Time | Proposed |
+| 001 | Shadows of Time | Published |
 
 **001 asks:** Given an incomplete historical account of an eclipse, which real eclipse fits it best, and how certain can we be?
 
