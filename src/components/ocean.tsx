@@ -169,7 +169,7 @@ export function Ocean() {
   return (
     <>
       <div ref={box} className="settle absolute inset-0">
-        <Image src={photo} alt="A calm sea under a purple and orange evening sky" fill preload sizes="(max-width: 700px) 62vh, 100vw" className="object-cover object-[72%_60%] md:object-[50%_62%]" />
+        <Image src={photo} alt="A calm sea under a purple and orange evening sky" fill preload quality={50} sizes="(max-width: 700px) 62vh, 100vw" className="object-cover object-[72%_60%] md:object-[50%_62%]" />
         <canvas ref={canvas} aria-hidden className={`absolute inset-0 size-full transition-opacity duration-1000 ${state === "still" ? "opacity-0" : "opacity-100"}`} />
       </div>
       {state !== "still" && (
