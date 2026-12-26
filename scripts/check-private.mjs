@@ -23,8 +23,8 @@ const files = execFileSync("git", ["ls-files", "-co", "--exclude-standard", "-z"
   .filter((file) => file && existsSync(file));
 let found = 0;
 for (const file of files) {
-  if (/(^|\/)\.env/.test(file)) {
-    console.error(`${file}: environment file`);
+  if (/(^|\/)\.env|\.(pem|key|p12|pfx)$|(^|\/)(id_rsa|id_ed25519|credentials\.json)$/.test(file)) {
+    console.error(`${file}: environment or key file`);
     found++;
   }
   if (file === "package-lock.json") continue;
