@@ -14,7 +14,7 @@ export function SiteFooter() {
           </nav>
           <p className="mt-6 max-w-[52ch] text-[0.875rem] text-[#cfc2cb]">
             © 2026 Aditya Raj. All rights reserved.{" "}
-            <Link className="underline underline-offset-4" href="/about#copyright">Using my work</Link>. An independent student project, not affiliated with any university. Photo by{" "}
+            <Link className="underline underline-offset-4" href="/about#copyright">Using my work</Link>. An independent student project, not affiliated with any university. Sea photo by{" "}
             <a className="underline underline-offset-4" href="https://unsplash.com/@mikeenerio">Mike Enerio</a> on{" "}
             <a className="underline underline-offset-4" href="https://unsplash.com/photos/ocean-during-golden-hour-yPbBYE1pkHo">Unsplash</a>.
           </p>

@@ -24,7 +24,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <article className="mx-3.5 pb-20 md:mx-5 md:pb-32">
-      <Horizon number={item.number} sizes="190vw" className="h-[38svh] min-h-60 md:h-[52svh]" />
+      <Horizon number={item.number} preload sizes="190vw" className="h-[38svh] min-h-60 md:h-[52svh]" />
       <header className="grid gap-x-10 pt-6 md:grid-cols-[4fr_8fr] md:pt-10">
         <div>
           <h1 className="font-serif text-[2.125rem] leading-[1.05] tracking-[-0.025em] md:text-[2.75rem]">
