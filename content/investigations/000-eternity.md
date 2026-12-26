@@ -5,13 +5,6 @@ status: Building
 question: Can one small website make a stranger curious enough to open an investigation?
 summary: The website you are on. It is the home for every project here, with the question, the code, the paper and the video in one place. I am building it in public.
 code: https://github.com/mradityaraj22/eternity-website
-timeline:
-  - date: 2026-12-25
-    text: Published the first code.
-  - date: 2026-12-25
-    text: Threw away the first homepage designs.
-  - date: 2026-12-26
-    text: Put the site online.
 ---
 
 ## Why it matters
