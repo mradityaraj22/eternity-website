@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GITHUB, INSTAGRAM, LINKEDIN } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -7,7 +8,7 @@ export function SiteFooter() {
         <p className="font-serif text-[1.75rem] leading-none tracking-[-0.02em]">Eternity.</p>
         <div>
           <nav aria-label="Footer" className="-ml-2 flex flex-wrap text-[0.875rem] font-medium">
-            {[["/projects", "Projects"], ["/about", "About"], ["https://github.com/mradityaraj22/eternity-website", "GitHub"]].map(([href, name]) => (
+            {[["/projects", "Projects"], ["/about", "About"], [INSTAGRAM, "Instagram"], [LINKEDIN, "LinkedIn"], [GITHUB, "GitHub"]].map(([href, name]) => (
               <Link key={href} href={href} className="px-2 py-3 underline-offset-[6px] hover:underline">{name}</Link>
             ))}
           </nav>

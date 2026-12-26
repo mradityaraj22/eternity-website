@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { InstagramIcon, LinkedInIcon } from "@/components/icons";
 import { papers } from "@/lib/content";
+import { INSTAGRAM, LINKEDIN } from "@/lib/site";
 
 export function SiteHeader() {
   const links = [
@@ -11,10 +13,12 @@ export function SiteHeader() {
     <header className="sticky top-0 z-20 bg-paper/90 backdrop-blur-lg">
       <div className="mx-3.5 flex h-14 items-center justify-between md:mx-5 md:grid md:h-16 md:grid-cols-[4fr_8fr] md:gap-x-10">
         <Link href="/" className="py-2 font-serif text-[1.5rem] leading-none tracking-[-0.02em] md:text-[1.75rem]">Eternity.</Link>
-        <nav aria-label="Main" className="-mr-2 flex text-[0.875rem] font-medium md:-ml-3 md:gap-4">
+        <nav aria-label="Main" className="-mr-3 flex items-center text-[0.875rem] font-medium md:-ml-3 md:gap-4">
           {links.map(([href, name]) => (
             <Link key={href} href={href} className="px-2 py-3 underline-offset-[6px] hover:underline md:px-3">{name}</Link>
           ))}
+          <a href={INSTAGRAM} aria-label="Aditya Raj on Instagram" className="flex size-11 items-center justify-center hover:text-plum md:ml-auto"><InstagramIcon /></a>
+          <a href={LINKEDIN} aria-label="Aditya Raj on LinkedIn" className="flex size-11 items-center justify-center hover:text-plum"><LinkedInIcon /></a>
         </nav>
       </div>
     </header>

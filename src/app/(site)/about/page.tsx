@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/page-title";
+import { GITHUB, INSTAGRAM, LINKEDIN } from "@/lib/site";
 
 export const metadata: Metadata = { title: "About", description: "Who I am and why ETERNITY exists." };
 
@@ -11,10 +12,12 @@ export default function About() {
         <h2>Why ETERNITY exists</h2>
         <p>It is easy to have an idea and leave it there. ETERNITY is my rule against that. Every question gets a number, an experiment and a public record of what happened.</p>
         <p>If something fails, the failure stays on the site.</p>
+        <h2>Find me</h2>
+        <p>I am on <a href={INSTAGRAM}>Instagram</a> and <a href={LINKEDIN}>LinkedIn</a>.</p>
         <h2>Independence</h2>
         <p>This is my own student project. The University of Edinburgh does not run it, fund it or endorse it.</p>
         <h2>The code</h2>
-        <p>This website is open. <a href="https://github.com/mradityaraj22/eternity-website">Read the code on GitHub</a>.</p>
+        <p>This website is open. <a href={GITHUB}>Read the code on GitHub</a>.</p>
       </div>
     </div>
   );
