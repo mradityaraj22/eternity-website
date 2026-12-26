@@ -4,7 +4,7 @@
 
 ETERNITY is where I turn questions into computational investigations and publish what happens, including what fails. This repository is Project 000: the website itself.
 
-I'm Aditya Raj, from Patna. I study AI and Computer Science at the University of Edinburgh. This is an independent student project and is not affiliated with or endorsed by the university.
+I'm Aditya Raj, from Patna. I study AI and Computer Science at The University of Edinburgh. This is an independent student project and is not affiliated with or endorsed by the university.
 
 ## Status
 
