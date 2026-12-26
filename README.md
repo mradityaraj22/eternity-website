@@ -34,6 +34,10 @@ npm run dev
 - The site is built with Next.js, TypeScript and Tailwind CSS. It has no database, cookies or analytics.
 - The moving water on the first screen is a small WebGL shader laid over a photo. It stays still for anyone who prefers reduced motion.
 
+## Copyright
+
+© 2026 Aditya Raj. All rights reserved. You may read, link and quote with credit. Please ask before reusing anything more. See [LICENSE](LICENSE).
+
 ## Credit
 
 Photo by [Mike Enerio](https://unsplash.com/@mikeenerio) on [Unsplash](https://unsplash.com/photos/ocean-during-golden-hour-yPbBYE1pkHo).
