@@ -18,6 +18,8 @@ export type Investigation = {
   summary: string;
   code?: string;
   paper?: string;
+  preprint?: string;
+  journal?: string;
   video?: string;
   timeline: { date: string; text: string }[];
   html: string;
@@ -78,6 +80,8 @@ export function investigations(): Investigation[] {
       summary: text(file, data, "summary"),
       code: link(file, data, "code"),
       paper: link(file, data, "paper"),
+      preprint: link(file, data, "preprint"),
+      journal: link(file, data, "journal"),
       video: link(file, data, "video"),
       timeline: ((data.timeline as Fields[] | undefined) ?? []).map((item) => ({ date: day(file, item.date), text: text(file, item, "text") })),
       html,

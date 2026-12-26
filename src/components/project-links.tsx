@@ -8,6 +8,10 @@ export function ProjectLinks({ item }: { item: Investigation }) {
     { icon: <DownloadIcon />, href: item.paper, name: "Download paper PDF", none: "No paper yet", look: "border border-ink hover:bg-ink hover:text-paper", download: true },
     { icon: <InstagramIcon />, href: item.video, name: "Watch on Instagram", none: "No video yet", look: "border border-ink hover:bg-ink hover:text-paper" },
   ];
+  const published = [
+    [item.preprint, "Read the preprint"],
+    [item.journal, "Read it in the journal"],
+  ].filter(([href]) => href);
   return (
     <ul aria-label={`${item.title}: code, paper and video`} className="grid gap-2 sm:grid-cols-3">
       {places.map(({ icon, href, name, none, look, download }) => (
@@ -24,6 +28,14 @@ export function ProjectLinks({ item }: { item: Investigation }) {
               {none}
             </span>
           )}
+        </li>
+      ))}
+      {published.map(([href, name]) => (
+        <li key={name} className="sm:col-span-3">
+          <a href={href} className="arrow flex min-h-12 items-center justify-between border border-plum px-4 text-[0.875rem] font-medium text-plum transition-colors duration-300 hover:bg-plum hover:text-paper">
+            <span>{name}<span className="sr-only"> for {item.title}</span></span>
+            <span aria-hidden>→</span>
+          </a>
         </li>
       ))}
     </ul>
