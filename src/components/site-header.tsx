@@ -5,7 +5,6 @@ export function SiteHeader() {
   const links = [
     ["/projects", "Projects"],
     ...(papers().length ? [["/papers", "Papers"]] : []),
-    ["/log", "Log"],
     ["/about", "About"],
   ];
   return (

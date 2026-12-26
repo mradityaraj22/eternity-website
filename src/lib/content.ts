@@ -6,7 +6,6 @@ import { marked } from "marked";
 const ROOT = join(process.cwd(), "content");
 
 export const STATUSES = ["Proposed", "Researching", "Building", "Experimenting", "Writing", "Published"] as const;
-export const LOG_KINDS = ["Update", "Failure", "Changed idea", "Result"] as const;
 
 export type Status = (typeof STATUSES)[number];
 
@@ -24,7 +23,6 @@ export type Investigation = {
   html: string;
 };
 
-export type LogEntry = { slug: string; title: string; date: string; kind: string; investigation?: string; html: string };
 export type Paper = { slug: string; title: string; date: string; investigation?: string; pdf: string; html: string };
 
 type Fields = Record<string, unknown>;
@@ -85,19 +83,6 @@ export function investigations(): Investigation[] {
       html,
     }))
     .sort((a, b) => a.number.localeCompare(b.number));
-}
-
-export function logEntries(): LogEntry[] {
-  return read("log")
-    .map(({ file, slug, data, html }) => ({
-      slug,
-      title: text(file, data, "title"),
-      date: day(file, data.date),
-      kind: oneOf(file, data, "kind", LOG_KINDS),
-      investigation: data.investigation === undefined ? undefined : text(file, data, "investigation"),
-      html,
-    }))
-    .sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
 }
 
 export function papers(): Paper[] {

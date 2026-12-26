@@ -30,7 +30,7 @@ npm run dev
 
 ## How it works
 
-- Every project and log entry is a Markdown file in `content/`. [The guide](content/GUIDE.md) shows how to add one.
+- Every project is a Markdown file in `content/`. [The guide](content/GUIDE.md) shows how to add one.
 - The site is built with Next.js, TypeScript and Tailwind CSS. It has no database, cookies or analytics.
 - The moving water on the first screen is a small WebGL shader laid over a photo. It stays still for anyone who prefers reduced motion.
 

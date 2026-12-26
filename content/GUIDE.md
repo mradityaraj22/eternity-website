@@ -2,24 +2,6 @@
 
 Everything on the site comes from the files in this folder. You never need to touch the design.
 
-## Add a log entry
-
-Create a file in `content/log/`, for example `2027-01-10-first-result.md`:
-
-```md
----
-title: My first result was wrong
-date: 2027-01-10
-kind: Failure
-investigation: "001"
----
-
-Write what happened here.
-```
-
-- `kind` is one of: Update, Failure, Changed idea, Result.
-- `investigation` is optional. It links the entry to that project.
-
 ## Add a project
 
 Create a file in `content/investigations/`, for example `002-my-question.md`. The file name becomes the web address.

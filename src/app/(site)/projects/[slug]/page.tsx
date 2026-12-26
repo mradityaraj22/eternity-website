@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Horizon } from "@/components/horizon";
-import { LogList } from "@/components/log-list";
 import { ProjectLinks } from "@/components/project-links";
 import { StatusTrack } from "@/components/status-track";
-import { investigations, logEntries, longDate } from "@/lib/content";
+import { investigations, longDate } from "@/lib/content";
 
 export const dynamicParams = false;
 
@@ -22,7 +21,6 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   const item = find((await params).slug);
   if (!item) notFound();
-  const log = logEntries().filter((entry) => entry.investigation === item.number);
 
   return (
     <article className="mx-3.5 pb-20 md:mx-5 md:pb-32">
@@ -57,12 +55,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </section>
         )}
       </div>
-      {log.length > 0 && (
-        <section className="mt-16 md:mt-28">
-          <h2 className="mb-6 font-serif text-[1.75rem] tracking-[-0.02em] md:mb-8 md:text-[2.25rem]">From the log.</h2>
-          <LogList entries={log} heading="h3" />
-        </section>
-      )}
     </article>
   );
 }

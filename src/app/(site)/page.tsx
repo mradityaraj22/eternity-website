@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { LogList } from "@/components/log-list";
 import { Ocean } from "@/components/ocean";
 import { ProjectList } from "@/components/project-list";
-import { investigations, logEntries } from "@/lib/content";
+import { investigations } from "@/lib/content";
 
 const INTRO = "I’m Aditya Raj. I take big questions, turn them into experiments a computer can run, and publish what happens, even when it fails.";
 const STEPS = [
@@ -65,14 +64,6 @@ export default function Home() {
         <section id="projects" className="scroll-mt-20 pb-20 md:pb-32">
           <h2 className="mb-6 font-serif text-[2rem] leading-none tracking-[-0.025em] md:mb-9 md:text-[2.625rem]">Projects.</h2>
           <ProjectList items={items} heading="h3" />
-        </section>
-
-        <section className="pb-20 md:pb-32">
-          <div className="mb-6 flex items-baseline justify-between md:mb-9">
-            <h2 className="font-serif text-[2rem] leading-none tracking-[-0.025em] md:text-[2.625rem]">Log.</h2>
-            <Link href="/log" className="py-3 text-[0.875rem] font-medium underline-offset-[6px] hover:underline">Read it all <span aria-hidden>→</span></Link>
-          </div>
-          <LogList entries={logEntries().slice(0, 3)} heading="h3" />
         </section>
       </div>
     </>
