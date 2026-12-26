@@ -10,7 +10,7 @@ I'm Aditya Raj, from Patna. I study AI and Computer Science at the University of
 
 Building. The site is not live yet.
 
-| No. | Investigation | Status |
+| No. | Project | Status |
 | --- | --- | --- |
 | 000 | ETERNITY, this website | Building |
 | 001 | Shadows of Time | Proposed |
@@ -26,12 +26,14 @@ npm install
 npm run dev
 ```
 
-`npm run check` runs every check: lint, types, astronomy, private data and the build.
+`npm run check` runs every check: lint, types, private data and the build.
 
-## The astronomy
+## How it works
 
-Sun and Moon positions are calculated with [Astronomy Engine](https://github.com/cosinekitty/astronomy). `npm run check:sky` compares them with published values from NASA, the US Naval Observatory and JPL Horizons.
+- Every project and log entry is a Markdown file in `content/`. [The guide](content/GUIDE.md) shows how to add one.
+- The site is built with Next.js, TypeScript and Tailwind CSS. It has no database, cookies or analytics.
+- The moving water on the first screen is a small WebGL shader laid over a photo. It stays still for anyone who prefers reduced motion.
 
-## AI tools
+## Credit
 
-I use AI tools, including Claude, to help write code and text. I choose the questions and I am responsible for everything published here.
+Photo by [Mike Enerio](https://unsplash.com/@mikeenerio) on [Unsplash](https://unsplash.com/photos/ocean-during-golden-hour-yPbBYE1pkHo).

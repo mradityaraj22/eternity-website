@@ -42,5 +42,5 @@ next-env.d.ts
 
 # local only
 .private-patterns
-.claude/settings.local.json
+
 /screenshots/
