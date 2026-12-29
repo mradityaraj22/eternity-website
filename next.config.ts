@@ -15,6 +15,11 @@ const policy = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Shadows of Time was 001 until 29 December 2026. Old links still work.
+  redirects: async () => [
+    { source: "/projects/001-shadows-of-time", destination: "/projects/002-shadows-of-time", permanent: true },
+    { source: "/papers/001-shadows-of-time.pdf", destination: "/papers/002-shadows-of-time.pdf", permanent: true },
+  ],
   headers: async () => [
     {
       source: "/(.*)",

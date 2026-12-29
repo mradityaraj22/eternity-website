@@ -6,7 +6,7 @@ const VIEWS = ["6% 58%", "80% 58%", "44% 36%", "96% 40%", "24% 92%"];
 
 /** Projects with a picture of their own. */
 const OWN: Record<string, { src: typeof ocean; alt: string }> = {
-  "001": { src: eclipse, alt: "Drawing of the Sun almost covered by the Moon, with a thin bright edge" },
+  "002": { src: eclipse, alt: "Drawing of the Sun almost covered by the Moon, with a thin bright edge" },
 };
 
 /** A project shows its own picture, or else a different part of the same sea. */

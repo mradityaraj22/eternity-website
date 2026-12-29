@@ -4,11 +4,11 @@ Everything on the site comes from the files in this folder. You never need to to
 
 ## Add a project
 
-Create a file in `content/investigations/`, for example `002-my-question.md`. The file name becomes the web address.
+Create a file in `content/investigations/`, for example `003-my-question.md`. The file name becomes the web address.
 
 ```md
 ---
-number: "002"
+number: "003"
 title: My question
 status: Proposed
 question: What exactly am I asking?
@@ -33,7 +33,7 @@ Add these lines between the `---` marks only when the thing exists. Until then t
 
 ```md
 code: https://github.com/...
-paper: /papers/002-my-question.pdf
+paper: /papers/003-my-question.pdf
 video: https://www.instagram.com/reel/...
 preprint: https://doi.org/...
 journal: https://doi.org/...
@@ -57,8 +57,8 @@ Create a file in `content/papers/`. The Papers page and its menu link appear by 
 ---
 title: Title of the paper
 date: 2027-03-01
-investigation: "001"
-pdf: /papers/001-shadows-of-time.pdf
+investigation: "002"
+pdf: /papers/002-shadows-of-time.pdf
 ---
 
 The abstract goes here.

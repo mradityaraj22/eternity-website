@@ -12,9 +12,9 @@ Live at [theeternity.vercel.app](https://theeternity.vercel.app), and still bein
 
 | No. | Project | Status |
 | --- | --- | --- |
-| 001 | Shadows of Time | Published |
+| 002 | Shadows of Time | Published |
 
-**001 asks:** Given an incomplete historical account of an eclipse, which real eclipse fits it best, and how certain can we be?
+**002 asks:** Given an incomplete historical account of an eclipse, which real eclipse fits it best, and how certain can we be?
 
 ## Run it
 
