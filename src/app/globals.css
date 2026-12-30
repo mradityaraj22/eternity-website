@@ -62,7 +62,7 @@ body {
 .prose pre { margin-top: 1rem; max-width: 64ch; overflow-x: auto; border-block: 1px solid var(--color-line); padding-block: 0.9rem; }
 .prose pre code { overflow-wrap: normal; }
 
-/* On a phone the parts fold. The next one to read stands out. */
+/* On a phone the parts fold. The next one to read says so. */
 .part[data-open] { border-top: 1px solid var(--color-line); }
 .part[data-open]:first-child { border-top: 0; }
 .part[data-open] > h2 { margin-top: 0; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; scroll-margin-top: 4rem; }
@@ -73,11 +73,7 @@ body {
 .part[data-open="true"] > h2 small::after { content: "−"; }
 .part[data-open="true"] > .part-body { padding-bottom: 2.25rem; }
 .part[data-open="true"] > .part-body > :first-child { margin-top: 0.5rem; }
-.part[data-open="true"] + .part[data-open="false"] { border-top: 0; background: var(--color-ink); color: var(--color-paper); padding-inline: 1rem; }
-.part[data-open="true"] + .part[data-open="false"] > h2 > button { min-height: 5rem; }
-.part[data-open="true"] + .part[data-open="false"] > h2 span::before { content: "Read next"; display: block; margin-bottom: 0.2rem; font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; color: #cfc2cb; }
-.part[data-open="true"] + .part[data-open="false"] > h2 small,
-.part[data-open="true"] + .part[data-open="false"] > h2 small::after { color: #cfc2cb; }
+.part[data-open="true"] + .part[data-open="false"] > h2 span::before { content: "Read next"; display: block; margin-bottom: 0.2rem; font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; color: var(--color-soft); }
 
 /* The one line to keep from each part. */
 .prose blockquote { margin-top: 2rem; max-width: 34em; border-top: 1px solid var(--color-ink); padding-top: 0.5rem; }
