@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Ocean } from "@/components/ocean";
 import { ProjectList } from "@/components/project-list";
-import { investigations } from "@/lib/content";
+import { investigations, newest as latest } from "@/lib/content";
 
 const INTRO = "I’m Aditya Raj. I take big questions, turn them into experiments a computer can run, and publish what happens, even when it fails.";
 const STEPS = [
@@ -13,7 +13,7 @@ const STEPS = [
 
 export default function Home() {
   const items = investigations();
-  const newest = items.at(-1)!;
+  const newest = latest();
   const words = INTRO.split(" ");
   return (
     <>
