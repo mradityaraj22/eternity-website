@@ -41,6 +41,8 @@ function drawing(name: string, alt: string, caption: string | null | undefined):
   return `<figure><div role="img" aria-label="${alt}"><div class="wide">${svg("wide")}</div><div class="narrow">${svg("narrow")}</div></div>${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>\n`;
 }
 
+const minutes = (text: string) => Math.max(1, Math.round(text.split(/\s+/).length / 220));
+
 /** Markdown, plus drawings written as ![what it shows](figure:name "caption") on a line of their own. */
 function render(content: string) {
   const contents: { id: string; text: string }[] = [];
@@ -68,8 +70,17 @@ function render(content: string) {
       },
     },
   });
-  const html = marked.parse(content, { async: false });
-  return { html, contents, minutes: Math.max(1, Math.round(content.split(/\s+/).length / 220)) };
+  // Each part of a page is wrapped on its own, so a phone can fold it.
+  const html = content
+    .split(/^(?=## )/m)
+    .map((part) => {
+      const made = marked.parse(part, { async: false });
+      const end = made.indexOf("</h2>\n") + 6;
+      if (!part.startsWith("## ")) return made;
+      return `<section class="part" data-minutes="${minutes(part)}">${made.slice(0, end)}<div class="part-body" id="part-${contents.length}">${made.slice(end)}</div></section>\n`;
+    })
+    .join("");
+  return { html, contents, minutes: minutes(content) };
 }
 
 function read(folder: string) {

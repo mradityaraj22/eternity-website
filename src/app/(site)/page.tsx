@@ -41,7 +41,7 @@ export default function Home() {
       </section>
 
       <div className="mx-3.5 md:mx-5">
-        <section className="grid gap-x-10 pt-6 pb-20 md:grid-cols-[4fr_8fr] md:pt-12 md:pb-32">
+        <section className="grid gap-x-10 pt-6 pb-10 md:grid-cols-[4fr_8fr] md:pt-12 md:pb-32">
           <h2 className="font-serif text-[1.0625rem] md:text-[1.1875rem]">What is Eternity.</h2>
           <div>
             <p className="intro mt-2 max-w-[23em] font-serif text-[1.4375rem] leading-[1.2] tracking-[-0.015em] md:mt-0 md:text-[2.125rem]">
@@ -50,7 +50,7 @@ export default function Home() {
               ))}
             </p>
             <p className="mt-5 max-w-[56ch] text-soft">It is one student&rsquo;s independent project, not a company or a team. A failed test stays on the page, because it still tells you something.</p>
-            <ol className="mt-12 grid gap-x-5 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
+            <ol className="mt-9 grid grid-cols-2 gap-x-5 md:mt-20 lg:grid-cols-4">
               {STEPS.map(([name, text]) => (
                 <li key={name} className="border-t border-ink pt-3 pb-7">
                   <h3 className="font-serif text-[1.25rem]">{name}.</h3>
