@@ -81,10 +81,13 @@ title: Title of the paper
 date: 2027-03-01
 investigation: "002"
 pdf: /papers/002-shadows-of-time.pdf
+doi: 10.5281/zenodo.25646183
 ---
 
 The abstract goes here.
 ```
+
+The `doi` line is optional. With `investigation`, the paper links to its project page.
 
 ## Check and publish
 

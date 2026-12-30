@@ -3,6 +3,7 @@ title: "The Drift Limit: how accurately can a changing quantum computer be measu
 date: 2026-12-29
 investigation: "001"
 pdf: /papers/001-the-drift-limit.pdf
+doi: 10.5281/zenodo.25796771
 ---
 
 **Preprint.** An independent student project.

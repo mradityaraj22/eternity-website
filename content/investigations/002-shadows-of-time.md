@@ -595,7 +595,7 @@ It downloads the parts of the JPL files it needs, runs every test, and compares 
 
 | Where | What |
 | --- | --- |
-| [The paper](/papers/002-shadows-of-time.pdf) | 10 pages |
+| [The paper](/papers/002-shadows-of-time.pdf) | 10 pages. DOI: [10.5281/zenodo.25646183](https://doi.org/10.5281/zenodo.25646183) |
 | [RECORD.md](https://github.com/mradityaraj22/shadows-of-time/blob/main/docs/RECORD.md) | the exact words of the plates, and what scholars said |
 | [ASSUMPTIONS.md](https://github.com/mradityaraj22/shadows-of-time/blob/main/ASSUMPTIONS.md) | every number I assumed, and every later change |
 | [VALIDATION.md](https://github.com/mradityaraj22/shadows-of-time/blob/main/VALIDATION.md) | the limits, written before the tests |
@@ -603,6 +603,10 @@ It downloads the parts of the JPL files it needs, runs every test, and compares 
 | [DEFENCE.md](https://github.com/mradityaraj22/shadows-of-time/blob/main/DEFENCE.md) | more hard questions |
 
 If you find a mistake, please [tell me on GitHub](https://github.com/mradityaraj22/shadows-of-time/issues). I will put it in the log.
+
+### How to cite the paper
+
+Raj, A. (2026). *Shadows of Time: Which solar eclipse does the Hyderabad grant of Pulakeshin II mean, and how certain can we be?* Preprint, not peer reviewed. Zenodo. [doi:10.5281/zenodo.25646183](https://doi.org/10.5281/zenodo.25646183)
 
 ## Sources
 

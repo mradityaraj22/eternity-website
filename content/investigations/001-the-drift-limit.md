@@ -6,6 +6,7 @@ question: How accurately can a changing quantum computer be measured, however ma
 summary: A quantum computer slowly changes while it is being measured, so taking more and more readings can make the answer worse. I worked out the best promise any method can make, and a simple plan that almost reaches it. Then I tested the plan on published data from a real qubit.
 code: https://github.com/mradityaraj22/drift-limit
 paper: /papers/001-the-drift-limit.pdf
+preprint: https://doi.org/10.5281/zenodo.25796771
 ---
 
 ## The whole story in one minute
@@ -660,12 +661,16 @@ This runs every test, repeats every experiment, rebuilds every number and compar
 
 | Where | What |
 | --- | --- |
-| [The paper](/papers/001-the-drift-limit.pdf) | 15 pages, with all proofs |
+| [The paper](/papers/001-the-drift-limit.pdf) | 15 pages, with all proofs. DOI: [10.5281/zenodo.25796771](https://doi.org/10.5281/zenodo.25796771) |
 | [ASSUMPTIONS.md](https://github.com/mradityaraj22/drift-limit/blob/main/ASSUMPTIONS.md) | the rules and pass marks, written before the results |
 | [RESEARCH_LOG.md](https://github.com/mradityaraj22/drift-limit/blob/main/RESEARCH_LOG.md) | what failed, day by day |
 | [DEFENCE.md](https://github.com/mradityaraj22/drift-limit/blob/main/DEFENCE.md) | more hard questions |
 
 If you find a mistake, please [tell me on GitHub](https://github.com/mradityaraj22/drift-limit/issues). I will put it in the log.
+
+### How to cite the paper
+
+Raj, A. (2026). *The Drift Limit: How accurately can a changing quantum computer be measured, however many shots are taken?* Preprint. Zenodo. [doi:10.5281/zenodo.25796771](https://doi.org/10.5281/zenodo.25796771)
 
 ## Sources
 

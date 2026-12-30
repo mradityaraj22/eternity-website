@@ -10,10 +10,10 @@ I'm Aditya Raj, from Patna. I study AI and Computer Science at The University of
 
 Live at [theeternity.vercel.app](https://theeternity.vercel.app), and still being built.
 
-| No. | Project | Status |
-| --- | --- | --- |
-| 001 | The Drift Limit | Published |
-| 002 | Shadows of Time | Published |
+| No. | Project | Status | Paper |
+| --- | --- | --- | --- |
+| 001 | The Drift Limit | Published | [doi:10.5281/zenodo.25796771](https://doi.org/10.5281/zenodo.25796771) |
+| 002 | Shadows of Time | Published | [doi:10.5281/zenodo.25646183](https://doi.org/10.5281/zenodo.25646183) |
 
 **001 asks:** How accurately can a changing quantum computer be measured, however many shots are taken?
 

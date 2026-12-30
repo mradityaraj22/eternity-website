@@ -28,7 +28,7 @@ export type Investigation = {
   minutes: number;
 };
 
-export type Paper = { slug: string; title: string; date: string; investigation?: string; pdf: string; html: string };
+export type Paper = { slug: string; title: string; date: string; investigation?: string; pdf: string; doi?: string; html: string };
 
 type Fields = Record<string, unknown>;
 
@@ -123,6 +123,11 @@ function link(file: string, data: Fields, key: string): string | undefined {
   return value;
 }
 
+function doi(file: string, value: string): string {
+  if (!/^10\.\d{4,}\/\S+$/.test(value)) throw new Error(`${file}: write "doi" like 10.5281/zenodo.123`);
+  return value;
+}
+
 export function investigations(): Investigation[] {
   return read("investigations")
     .map(({ file, slug, data, html, contents, minutes }) => ({
@@ -153,6 +158,7 @@ export function papers(): Paper[] {
       date: day(file, data.date),
       investigation: data.investigation === undefined ? undefined : text(file, data, "investigation"),
       pdf: link(file, data, "pdf") ?? text(file, data, "pdf"),
+      doi: data.doi === undefined ? undefined : doi(file, text(file, data, "doi")),
       html,
     }))
     .sort((a, b) => b.date.localeCompare(a.date));
