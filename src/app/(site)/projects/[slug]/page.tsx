@@ -39,7 +39,19 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <ProjectLinks item={item} />
         </div>
       </header>
-      <div className="mt-14 md:mt-24 md:ml-[calc((100%-2.5rem)/3+2.5rem)]">
+      <div className="mt-14 gap-x-10 md:mt-24 md:grid md:grid-cols-[4fr_8fr]">
+        {item.contents.length > 5 && (
+          <nav aria-label="Contents" className="contents-list mb-12 border-t border-ink pt-4 md:sticky md:top-20 md:mb-0 md:max-h-[calc(100svh-6rem)] md:self-start md:overflow-y-auto md:pb-4">
+            <h2 className="font-serif text-[1.1875rem]">In this article.</h2>
+            <p className="mt-1 text-[0.875rem] text-soft">From zero, about {item.minutes} minutes.</p>
+            <ol className="mt-4 text-[0.9375rem]">
+              {item.contents.map(({ id, text }) => (
+                <li key={id}><a href={`#${id}`} className="block py-1.5 text-soft underline-offset-4 hover:text-ink hover:underline" dangerouslySetInnerHTML={{ __html: text }} /></li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <div className="min-w-0 md:col-start-2">
         <div className="prose border-t border-ink pt-8 md:pt-10" dangerouslySetInnerHTML={{ __html: item.html }} />
         {item.timeline.length > 0 && (
           <section className="mt-12">
@@ -54,6 +66,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             </ol>
           </section>
         )}
+        </div>
       </div>
     </article>
   );

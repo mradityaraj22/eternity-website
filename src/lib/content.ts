@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import matter from "gray-matter";
-import { marked } from "marked";
+import { Marked, type Tokens } from "marked";
 
 const ROOT = join(process.cwd(), "content");
 
@@ -23,11 +23,54 @@ export type Investigation = {
   video?: string;
   timeline: { date: string; text: string }[];
   html: string;
+  /** The headings of a long page, for its list of contents. */
+  contents: { id: string; text: string }[];
+  minutes: number;
 };
 
 export type Paper = { slug: string; title: string; date: string; investigation?: string; pdf: string; html: string };
 
 type Fields = Record<string, unknown>;
+
+const plain = (html: string) => html.replace(/<[^>]+>/g, "");
+const toId = (text: string) => plain(text).toLowerCase().replace(/&[^;]+;|[^a-z0-9 ]/g, "").trim().replace(/ +/g, "-");
+
+/** A drawing is kept in two widths, so its words stay readable on a phone. */
+function drawing(name: string, alt: string, caption: string | null | undefined): string {
+  const svg = (size: string) => readFileSync(join(ROOT, "figures", `${name}.${size}.svg`), "utf8");
+  return `<figure><div role="img" aria-label="${alt}"><div class="wide">${svg("wide")}</div><div class="narrow">${svg("narrow")}</div></div>${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>\n`;
+}
+
+/** Markdown, plus drawings written as ![what it shows](figure:name "caption") on a line of their own. */
+function render(content: string) {
+  const contents: { id: string; text: string }[] = [];
+  const marked = new Marked({
+    renderer: {
+      heading({ tokens, depth }) {
+        const html = this.parser.parseInline(tokens);
+        const id = toId(html);
+        if (depth === 2) contents.push({ id, text: plain(html) });
+        return `<h${depth} id="${id}">${html}</h${depth}>\n`;
+      },
+      paragraph({ tokens }) {
+        const only = tokens.length === 1 && tokens[0].type === "image" ? (tokens[0] as Tokens.Image) : undefined;
+        if (only?.href.startsWith("figure:")) return drawing(only.href.slice(7), only.text, only.title);
+        return `<p>${this.parser.parseInline(tokens)}</p>\n`;
+      },
+      code({ text }) {
+        const safe = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return `<pre tabindex="0" role="group" aria-label="Commands"><code>${safe}</code></pre>\n`;
+      },
+      table({ header, rows }) {
+        const cells = (row: Tokens.TableCell[], tag: string) =>
+          `<tr>${row.map((cell) => (cell.text ? `<${tag}>${this.parser.parseInline(cell.tokens)}</${tag}>` : "<td></td>")).join("")}</tr>`;
+        return `<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead>${cells(header, "th")}</thead><tbody>${rows.map((row) => cells(row, "td")).join("")}</tbody></table></div>\n`;
+      },
+    },
+  });
+  const html = marked.parse(content, { async: false });
+  return { html, contents, minutes: Math.max(1, Math.round(content.split(/\s+/).length / 220)) };
+}
 
 function read(folder: string) {
   return readdirSync(join(ROOT, folder))
@@ -35,7 +78,7 @@ function read(folder: string) {
     .map((name) => {
       const file = `content/${folder}/${name}`;
       const { data, content } = matter(readFileSync(join(ROOT, folder, name), "utf8"));
-      return { file, slug: name.replace(/\.md$/, ""), data: data as Fields, html: marked.parse(content, { async: false }) };
+      return { file, slug: name.replace(/\.md$/, ""), data: data as Fields, ...render(content) };
     });
 }
 
@@ -71,7 +114,7 @@ function link(file: string, data: Fields, key: string): string | undefined {
 
 export function investigations(): Investigation[] {
   return read("investigations")
-    .map(({ file, slug, data, html }) => ({
+    .map(({ file, slug, data, html, contents, minutes }) => ({
       slug,
       number: text(file, data, "number"),
       title: text(file, data, "title"),
@@ -85,6 +128,8 @@ export function investigations(): Investigation[] {
       video: link(file, data, "video"),
       timeline: ((data.timeline as Fields[] | undefined) ?? []).map((item) => ({ date: day(file, item.date), text: text(file, item, "text") })),
       html,
+      contents,
+      minutes,
     }))
     .sort((a, b) => a.number.localeCompare(b.number));
 }
@@ -100,6 +145,12 @@ export function papers(): Paper[] {
       html,
     }))
     .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** The project with the latest paper. */
+export function newest(): Investigation {
+  const items = investigations();
+  return items.find((item) => item.number === papers()[0]?.investigation) ?? items.at(-1)!;
 }
 
 export const longDate = (date: string) =>
