@@ -27,6 +27,28 @@ summary: Two or three sentences about the project.
 - Keep the quotes around the number.
 - `status` is one of: Proposed, Researching, Building, Experimenting, Writing, Published.
 
+### Writing a long page
+
+- Every `##` heading goes into the list of contents by itself. The list appears when a page has more than five.
+- A line that starts with `>` becomes a large takeaway.
+- `<p class="formula">...</p>` shows a formula on its own line.
+- A question that opens on a click:
+
+```md
+<details>
+<summary>The question?</summary>
+
+The answer.
+
+</details>
+```
+
+- A figure goes on a line of its own: `![what it shows, for people who cannot see it](figure:003-name "The caption.")`. It needs two files, `content/figures/003-name.wide.svg` and `content/figures/003-name.narrow.svg` (for phones). `scripts/figures.py` draws them.
+
+### Picture
+
+The large picture at the top of a project is set by its number in `src/components/horizon.tsx`.
+
 ### Links
 
 Add these lines between the `---` marks only when the thing exists. Until then the card says "No code yet", "No paper yet" or "No video yet", and there is no link.
