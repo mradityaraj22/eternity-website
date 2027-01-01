@@ -33,7 +33,7 @@ export default function Home() {
           <div className="hidden md:block">
             <p className="text-[0.875rem]">{newest.number}, {newest.status}</p>
             <p className="mt-1 font-serif text-[1.25rem] tracking-[-0.01em]">{newest.title}.</p>
-            <Link href={`/projects/${newest.slug}`} className="arrow mt-4 flex min-h-11 items-center justify-between border-t border-white/75 text-[0.875rem]">
+            <Link href={`/projects/${newest.slug}`} className="arrow mt-4 flex min-h-14 items-center justify-between bg-paper px-5 font-medium text-ink transition-colors duration-300 hover:bg-plum hover:text-paper">
               Open project <span aria-hidden>→</span>
             </Link>
           </div>

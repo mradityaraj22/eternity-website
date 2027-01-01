@@ -20,12 +20,12 @@ export function ProjectList({ items, heading: Heading }: { items: Investigation[
             </Heading>
             <p className="mt-3 max-w-[34ch] font-serif text-[1.1875rem] leading-snug md:text-[1.375rem]">{item.question}</p>
             <p className="mt-4 mb-8 max-w-[56ch] text-soft max-md:hidden">{item.summary}</p>
-            <div className="mt-5 flex flex-col-reverse gap-2 md:mt-auto md:block">
-              <ProjectLinks item={item} />
-              <Link href={`/projects/${item.slug}`} className="arrow flex min-h-14 items-center justify-between font-medium max-md:bg-ink max-md:px-4 max-md:text-paper md:mt-5 md:min-h-12 md:border-t md:border-ink">
+            <div className="mt-5 space-y-2 md:mt-auto">
+              <Link href={`/projects/${item.slug}`} className="arrow flex min-h-16 items-center justify-between bg-plum py-2 pr-3 pl-5 text-[1.125rem] font-medium text-paper transition-colors duration-300 hover:bg-ink md:min-h-[4.5rem] md:pr-4 md:pl-6 md:text-[1.25rem]">
                 <span>Open project<span className="sr-only">: {item.title}</span></span>
-                <span aria-hidden>→</span>
+                <span aria-hidden className="grid size-10 place-items-center rounded-full bg-paper text-plum md:size-11">→</span>
               </Link>
+              <ProjectLinks item={item} />
             </div>
           </div>
         </li>
